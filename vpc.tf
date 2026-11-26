@@ -7,8 +7,8 @@ resource "aws_vpc" "lab" {
 }
 
 resource "aws_subnet" "public" {
-  vpc_id = aws_vpc.lab.id
-  cidr_block = "10.0.1.0/24"
+  vpc_id            = aws_vpc.lab.id
+  cidr_block        = "10.0.1.0/24"
   availability_zone = "us-east-1a"
 
   tags = {
@@ -17,8 +17,8 @@ resource "aws_subnet" "public" {
 }
 
 resource "aws_subnet" "private" {
-  vpc_id = aws_vpc.lab.id
-  cidr_block = "10.0.2.0/24"
+  vpc_id            = aws_vpc.lab.id
+  cidr_block        = "10.0.2.0/24"
   availability_zone = "us-east-1a"
 
   tags = {
@@ -35,20 +35,20 @@ resource "aws_route_table" "public" {
   }
 
   tags = {
-    Name= "rt-public"
+    Name = "rt-public"
   }
 }
 
 resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
-  subnet_id = aws_subnet.public.id
+  subnet_id      = aws_subnet.public.id
 }
 
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.lab.id
 
   route {
-    cidr_block = "0.0.0.0/0"
+    cidr_block     = "0.0.0.0/0"
     nat_gateway_id = aws_nat_gateway.lab.id
   }
 
@@ -59,25 +59,25 @@ resource "aws_route_table" "private" {
 
 resource "aws_route_table_association" "private" {
   route_table_id = aws_route_table.private.id
-  subnet_id = aws_subnet.private.id
+  subnet_id      = aws_subnet.private.id
 }
 
 resource "aws_security_group" "lab" {
-  name = "lab-sg"
+  name   = "lab-sg"
   vpc_id = aws_vpc.lab.id
 
   ingress {
     description = "SSH from admin address"
-    from_port = 22
-    to_port = 22
-    protocol = "tcp"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
     cidr_blocks = ["203.0.113.10/32"]
   }
 
   egress {
-    from_port = 0
-    to_port = 0
-    protocol = "-1"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -104,7 +104,7 @@ resource "aws_eip" "nat" {
 
 resource "aws_nat_gateway" "lab" {
   allocation_id = aws_eip.nat.id
-  subnet_id = aws_subnet.public.id
+  subnet_id     = aws_subnet.public.id
 
   depends_on = [aws_internet_gateway.lab]
 

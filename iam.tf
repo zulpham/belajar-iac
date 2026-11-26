@@ -8,7 +8,7 @@ resource "aws_iam_user" "staff_lab" {
 
 resource "aws_iam_user_group_membership" "staff_lab" {
   groups = [aws_iam_group.group_lab.name]
-  user = aws_iam_user.staff_lab.name
+  user   = aws_iam_user.staff_lab.name
 }
 
 resource "aws_iam_group" "group_lab" {
