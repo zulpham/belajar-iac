@@ -71,7 +71,7 @@ resource "aws_security_group" "lab" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["203.0.113.10/32"]
+    cidr_blocks = [var.admin_cidr]
   }
 
   egress {
